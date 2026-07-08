@@ -1,0 +1,46 @@
+# ── AI Dropshipping Store — configuration ────────────────────────────────────
+# Copy to config.yaml and edit. Everything the AI does is steered from here.
+
+store:
+  # Human name + brand voice the AI writes listings and ads in.
+  name: "Aurora Finds"
+  brand_voice: "friendly, confident, benefit-led, no hype, no fake scarcity"
+  currency: "USD"
+
+niche:
+  # How the AI picks what to sell.
+  #   auto   -> AI researches trending, low-competition, high-margin niches
+  #   fixed  -> AI works only inside `focus` below
+  mode: "auto"
+  focus: ""                 # e.g. "home fitness recovery" (used when mode: fixed)
+  # Hard filters the AI must respect when it selects products.
+  avoid:
+    - "anything requiring safety certification (electronics that touch mains power, baby/child safety, supplements ingested)"
+    - "branded / trademarked / counterfeit items"
+    - "fragile items that break in transit"
+    - "products under $8 retail (ad spend can't be recouped)"
+
+supplier:
+  # Where products are fulfilled from. Affects shipping-time copy the AI writes.
+  # Options this toolkit understands: aliexpress | cj | generic
+  type: "cj"                # CJ Dropshipping: faster, cleaner than raw AliExpress
+  ship_time_days: "8-15"    # honest shipping window shown to customers
+
+pricing:
+  # The margin engine. These are the levers that decide whether you make money.
+  markup_multiplier: 3.2    # retail = cost * this  (3x is the dropshipping floor)
+  min_margin_pct: 55        # reject any product whose margin falls below this
+  ad_cost_allowance_pct: 30 # % of retail you expect to spend acquiring the sale
+  charm_pricing: true       # round prices to .99
+  free_shipping: true       # bake shipping into price, advertise "free shipping"
+
+catalog:
+  products_per_run: 8       # how many products to research+build per run
+  status_on_publish: "DRAFT"  # DRAFT lets you review before going live; ACTIVE = live
+
+ai:
+  # Model per stage. Research is low-volume/high-stakes; listings are high-volume.
+  # Cheaper models (claude-sonnet-5, claude-haiku-4-5) cut cost on bulk listings.
+  research_model: "claude-opus-4-8"
+  listing_model: "claude-opus-4-8"
+  effort: "high"            # low | medium | high | xhigh | max

@@ -1,0 +1,12 @@
+# secrets & local config
+.env
+config.yaml
+
+# generated catalogs
+data/catalog.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
